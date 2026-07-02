@@ -1,0 +1,64 @@
+{
+	"name": "@crazygl/hero-ultimate-scroll-text",
+	"version": "0.1.1",
+	"description": "Ultimate Scroll Text — A long paragraph that reveals as the viewer scrolls — word-by-word, letter-by-letter, or line-by-line — with a soft ghost copy underneath that hints at the next words just before they arrive. A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
+	"type": "module",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./metadata.json": "./metadata.json",
+		"./style.css": "./style.css"
+	},
+	"files": [
+		"dist",
+		"metadata.json",
+		"style.css",
+		"LICENSE"
+	],
+	"dependencies": {
+		"@crazygl/core": "^0.1.1"
+	},
+	"peerDependencies": {
+		"react": ">=18",
+		"react-dom": ">=18"
+	},
+	"license": "Apache-2.0",
+	"author": "ybouane",
+	"homepage": "https://crazygl.com/hero/ultimate-scroll-text",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/crazygl-com/hero-ultimate-scroll-text.git"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"keywords": [
+		"scroll-reveal",
+		"typography",
+		"long-form",
+		"stagger",
+		"scroll-text",
+		"ultimate-scroll-text",
+		"crazygl",
+		"hero",
+		"hero-section",
+		"webgl",
+		"react",
+		"animation",
+		"ui",
+		"landing-page",
+		"interactive",
+		"frontend",
+		"component",
+		"canvas",
+		"three"
+	],
+	"bugs": {
+		"url": "https://github.com/crazygl-com/hero-ultimate-scroll-text/issues"
+	}
+}

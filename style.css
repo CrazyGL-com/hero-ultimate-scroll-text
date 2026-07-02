@@ -1,0 +1,110 @@
+crazygl-hero[data-crazygl="ultimate-scroll-text"] {
+	crazygl-stage {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		overflow: hidden;
+	}
+
+	.crazygl-ust-bloom {
+		position: absolute;
+		inset: -20%;
+		pointer-events: none;
+		background: radial-gradient(
+			closest-side at 30% 50%,
+			color-mix(in oklab, var(--cgl-ust-accent, #4c7fff) 70%, transparent) 0%,
+			color-mix(in oklab, var(--cgl-ust-accent, #4c7fff) 25%, transparent) 35%,
+			transparent 65%
+		);
+		opacity: var(--cgl-ust-accent-strength, 0.35);
+		mix-blend-mode: screen;
+		filter: blur(60px);
+		animation: crazygl-ust-bloom 26s ease-in-out infinite;
+	}
+	@keyframes crazygl-ust-bloom {
+		0%, 100% { transform: translate(0, 0); }
+		50%      { transform: translate(2%, 1%); }
+	}
+
+	.crazygl-ust-vignette {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: radial-gradient(
+			ellipse at center,
+			transparent 35%,
+			rgba(0, 0, 0, calc(var(--cgl-ust-vignette, 0.35) * 0.6)) 75%,
+			rgba(0, 0, 0, var(--cgl-ust-vignette, 0.35)) 100%
+		);
+	}
+
+	crazygl-content {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: clamp(24px, 5vw, 64px);
+		pointer-events: none;
+	}
+
+	.crazygl-ust-content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: clamp(14px, 1.6vw, 24px);
+		max-width: min(1100px, 92%);
+		pointer-events: auto;
+		width: 100%;
+	}
+
+	.crazygl-ust-paragraph-wrap {
+		width: 100%;
+		max-width: 100%;
+	}
+
+	.crazygl-ust-heading {
+		display: block;
+		margin: 0;
+		padding: 0;
+	}
+
+	.crazygl-ust-tok {
+		transition: opacity 80ms linear, transform 120ms ease, filter 120ms ease;
+	}
+
+	.crazygl-ust-tok-ghost {
+		opacity: 1;
+	}
+
+	.crazygl-ust-cta {
+		appearance: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5em;
+		padding: 0.85em 1.5em;
+		border-radius: 999px;
+		border: 1px solid rgba(255, 255, 255, 0.22);
+		background: rgba(255, 255, 255, 0.08);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		color: #f6f7fb;
+		font: inherit;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		font-size: clamp(0.92rem, 1.1vw, 1rem);
+		cursor: pointer;
+		transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+	}
+	.crazygl-ust-cta:hover {
+		background: rgba(255, 255, 255, 0.14);
+		border-color: rgba(255, 255, 255, 0.36);
+		transform: translateY(-1px);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.crazygl-ust-bloom { animation: none; }
+		.crazygl-ust-tok { transition: none; }
+	}
+}

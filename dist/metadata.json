@@ -1,0 +1,332 @@
+{
+  "name": "Ultimate Scroll Text",
+  "slug": "ultimate-scroll-text",
+  "version": 1,
+  "description": "A long paragraph that reveals as the viewer scrolls — word-by-word, letter-by-letter, or line-by-line — with a soft ghost copy underneath that hints at the next words just before they arrive.",
+  "dependencies": [],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "scroll-reveal",
+    "typography",
+    "long-form",
+    "stagger",
+    "scroll-text"
+  ],
+  "category": "Typography",
+  "featured": true,
+  "dateCreated": 1780617600000,
+  "poster": "/images/heroes/ultimate-scroll-text.png",
+  "install": {
+    "package": "@crazygl/hero-ultimate-scroll-text"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1200,
+    "managedHeight": true,
+    "defaultHeight": 720,
+    "styleInheritance": "none",
+    "usesCanvas": false,
+    "usesWebGL": false,
+    "usesThree": false,
+    "pointerTracking": false,
+    "resizeTracking": true,
+    "scrollTracking": true,
+    "supportsImages": false,
+    "supportsTransparency": true,
+    "interactive": false,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "scroll",
+      "none"
+    ],
+    "interactivity": "scroll",
+    "scrollEffect": true
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "text",
+            "label": "Text",
+            "type": "textarea",
+            "default": "Scroll-synced text reveal. Each word lights up as you scroll past it, like underlining with your eyes. Pair it with a long-form hero, a manifesto block, or a product story — the cadence is the message.",
+            "description": "The full paragraph the hero reveals. Press Enter for a hard line break."
+          },
+          {
+            "id": "ctaLabel",
+            "label": "CTA label",
+            "type": "text",
+            "default": "",
+            "description": "Optional CTA shown beneath the paragraph. Empty hides it."
+          },
+          {
+            "id": "onCTAClick",
+            "label": "On CTA click",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to when clicked. From code you can also pass a function — same prop name, type-detected at runtime."
+          }
+        ]
+      },
+      {
+        "label": "Reveal",
+        "fields": [
+          {
+            "id": "unit",
+            "label": "Reveal unit",
+            "type": "select",
+            "default": "Words",
+            "options": [
+              {
+                "label": "Words",
+                "value": "Words"
+              },
+              {
+                "label": "Letters",
+                "value": "Letters"
+              },
+              {
+                "label": "Lines",
+                "value": "Lines"
+              }
+            ],
+            "description": "What the reveal animates one-at-a-time. Words is the most readable; Letters reads cinematic and slow; Lines is the briefest."
+          },
+          {
+            "id": "scrollStart",
+            "label": "Scroll start (%)",
+            "type": "slider",
+            "default": 15,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%",
+            "description": "Scroll progress at which the reveal starts. 0% = element just entering viewport.",
+            "showWhen": {
+              "interactivity": "scroll"
+            }
+          },
+          {
+            "id": "scrollEnd",
+            "label": "Scroll end (%)",
+            "type": "slider",
+            "default": 70,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%",
+            "description": "Scroll progress at which the reveal completes.",
+            "showWhen": {
+              "interactivity": "scroll"
+            }
+          },
+          {
+            "id": "autoplaySeconds",
+            "label": "Autoplay duration",
+            "type": "slider",
+            "default": 6,
+            "min": 1,
+            "max": 20,
+            "step": 0.5,
+            "unit": "s",
+            "description": "Length of one autoplay sweep.",
+            "showWhen": {
+              "interactivity": "none"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Ghost",
+        "fields": [
+          {
+            "id": "ghostEnabled",
+            "label": "Ghost copy",
+            "type": "toggle",
+            "default": false,
+            "description": "Render a faded copy of the full paragraph beneath the revealed copy so the eye anticipates the next words."
+          },
+          {
+            "id": "ghostOpacity",
+            "label": "Ghost opacity",
+            "type": "slider",
+            "default": 0.25,
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "description": "Opacity of the ghost copy. 0.2–0.35 reads as a hint; >0.5 starts to compete with the revealed text.",
+            "showWhen": {
+              "ghostEnabled": true
+            }
+          },
+          {
+            "id": "ghostColor",
+            "label": "Ghost colour",
+            "type": "color",
+            "default": "#9aa3b8",
+            "description": "Tint of the ghost copy. Match the text colour at low opacity for a 'fade-in from invisible' read; pick a different hue for a 'two passes' editorial feel.",
+            "showWhen": {
+              "ghostEnabled": true
+            }
+          }
+        ]
+      },
+      {
+        "label": "Typography",
+        "fields": [
+          {
+            "id": "textColor",
+            "label": "Text colour",
+            "type": "color",
+            "default": "#ffffff",
+            "description": "Colour of the revealed paragraph."
+          },
+          {
+            "id": "textAlign",
+            "label": "Alignment",
+            "type": "select",
+            "default": "left",
+            "options": [
+              {
+                "label": "Left",
+                "value": "left"
+              },
+              {
+                "label": "Center",
+                "value": "center"
+              },
+              {
+                "label": "Right",
+                "value": "right"
+              }
+            ],
+            "description": "Paragraph alignment."
+          },
+          {
+            "id": "fontSize",
+            "label": "Font size",
+            "type": "slider",
+            "default": 56,
+            "min": 18,
+            "max": 140,
+            "step": 1,
+            "unit": "px",
+            "description": "Paragraph font size."
+          },
+          {
+            "id": "lineHeight",
+            "label": "Line height",
+            "type": "slider",
+            "default": 1.2,
+            "min": 1,
+            "max": 1.8,
+            "step": 0.02,
+            "description": "Line height for the paragraph."
+          },
+          {
+            "id": "letterSpacing",
+            "label": "Letter spacing",
+            "type": "slider",
+            "default": -0.01,
+            "min": -0.05,
+            "max": 0.2,
+            "step": 0.005,
+            "unit": "em",
+            "description": "Tracking."
+          },
+          {
+            "id": "maxWidth",
+            "label": "Max width",
+            "type": "slider",
+            "default": 900,
+            "min": 320,
+            "max": 1400,
+            "step": 10,
+            "unit": "px",
+            "description": "Maximum paragraph width."
+          },
+          {
+            "id": "wordGap",
+            "label": "Word gap",
+            "type": "slider",
+            "default": 0.25,
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "unit": "em",
+            "description": "Extra spacing between words.",
+            "showWhen": {
+              "unit": "Words"
+            }
+          },
+          {
+            "id": "headingFontFamily",
+            "label": "Font",
+            "type": "font",
+            "default": "Inherit",
+            "description": "Family. Display sans serifs (Inter, Geist, Bricolage Grotesque) read most editorial."
+          },
+          {
+            "id": "headingFontWeight",
+            "label": "Weight",
+            "type": "slider",
+            "default": 600,
+            "min": 100,
+            "max": 900,
+            "step": 100,
+            "description": "Weight."
+          }
+        ]
+      },
+      {
+        "label": "Backdrop",
+        "fields": [
+          {
+            "id": "transparentBackground",
+            "label": "Transparent background",
+            "type": "toggle",
+            "default": false,
+            "description": "Skip the deepest backdrop so the hero composes onto whatever section background sits behind it."
+          },
+          {
+            "id": "bgColor",
+            "label": "Background colour",
+            "type": "color",
+            "default": "#0a0c14",
+            "description": "Base canvas colour."
+          },
+          {
+            "id": "accentColor",
+            "label": "Accent glow colour",
+            "type": "color",
+            "default": "#4c7fff",
+            "description": "Tint of the soft radial bloom behind the paragraph."
+          },
+          {
+            "id": "accentStrength",
+            "label": "Accent glow strength",
+            "type": "slider",
+            "default": 0.35,
+            "min": 0,
+            "max": 1,
+            "step": 0.02,
+            "description": "Opacity of the bloom."
+          },
+          {
+            "id": "vignetteStrength",
+            "label": "Vignette",
+            "type": "slider",
+            "default": 0.35,
+            "min": 0,
+            "max": 1,
+            "step": 0.02,
+            "description": "Edge darkening."
+          }
+        ]
+      }
+    ]
+  }
+}
